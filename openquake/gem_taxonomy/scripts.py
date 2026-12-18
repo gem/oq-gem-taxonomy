@@ -31,8 +31,8 @@ from parsimonious.exceptions import (IncompleteParseError as
 def _tax_help():
     return ("use different taxonomy version than default (%s),"
             " acceptable values are %s" % (
-                GemTaxonomy.default_tax_version, ", ".join(
-                    [x for x in GemTaxonomy.available_tax_versions])))
+                GemTaxonomy.default_tax_version(), ", ".join(
+                    [x for x in GemTaxonomy.available_tax_versions()])))
 
 def info():
     format_default = GemTaxonomy.INFO_OUT_TYPE.TEXT
@@ -66,8 +66,8 @@ def validate():
         description='Validate taxonomy string.')
     parser.add_argument(
         '-t', '--taxonomy-vers', nargs=1,
-        default=[GemTaxonomy.default_tax_version],
-        choices=GemTaxonomy.available_tax_versions,
+        default=[GemTaxonomy.default_tax_version()],
+        choices=GemTaxonomy.available_tax_versions(),
         metavar='<taxonomy_vers>', help=_tax_help())
     parser.add_argument(
         'taxonomy_str', type=str, help='The taxonomy string to validate')
@@ -110,11 +110,11 @@ def explain():
 
     parser = argparse.ArgumentParser(
         description='Validate taxonomy string (version %s).' %
-        GemTaxonomy.default_tax_version)
+        GemTaxonomy.default_tax_version())
     parser.add_argument(
         '-t', '--taxonomy-vers', nargs=1,
-        default=[GemTaxonomy.default_tax_version],
-        choices=GemTaxonomy.available_tax_versions,
+        default=[GemTaxonomy.default_tax_version()],
+        choices=GemTaxonomy.available_tax_versions(),
         metavar='<taxonomy_vers>', help=_tax_help())
     parser.add_argument(
         'taxonomy_str', type=str, help='The taxonomy string to validate')
@@ -241,8 +241,8 @@ note:
     )
     parser.add_argument(
         '-t', '--taxonomy-vers', nargs=1,
-        default=[GemTaxonomy.default_tax_version],
-        choices=GemTaxonomy.available_tax_versions,
+        default=[GemTaxonomy.default_tax_version()],
+        choices=GemTaxonomy.available_tax_versions(),
         metavar='<taxonomy_vers>', help=_tax_help())
     parser.add_argument(
         '-C', '--canonical', action='store_true',
@@ -673,11 +673,11 @@ class OutLeaf:
 def specs2graph():
     parser = argparse.ArgumentParser(
         description='Create graph of taxonomy specifications (version %s).' %
-        GemTaxonomy.default_tax_version)
+        GemTaxonomy.default_tax_version())
     parser.add_argument(
         '-t', '--taxonomy-vers', nargs=1,
-        default=[GemTaxonomy.default_tax_version],
-        choices=GemTaxonomy.available_tax_versions,
+        default=[GemTaxonomy.default_tax_version()],
+        choices=GemTaxonomy.available_tax_versions(),
         metavar='<taxonomy_vers>', help=_tax_help())
     parser.add_argument(
         '-d', '--dot', action='store_true',
